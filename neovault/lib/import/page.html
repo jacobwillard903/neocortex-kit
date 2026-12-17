@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoVault import</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --bg: #ffffff; --btn: #1d1d1f; --btnfg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --line: #3a3a3c; --bg: #1c1c1e; --btn: #f5f5f7; --btnfg: #1c1c1e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 8px; }
+  p { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  select { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  button { font: inherit; font-weight: 600; color: var(--btnfg); background: var(--btn); border: 0; border-radius: 8px; padding: 9px 18px; cursor: pointer; }
+  button.plain { color: var(--fg); background: transparent; border: 1px solid var(--line); }
+  button:disabled { opacity: .5; cursor: default; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-top: 24px; position: sticky; bottom: 0; background: var(--bg); padding: 14px 0; border-top: 1px solid var(--line); }
+  .hats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 8px; }
+  .hat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  ol { margin: 6px 0 0 18px; padding: 0; }
+  #done { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bring your passwords into NeoVault</h1>
+  <!-- design-lint: ignore (a safety promise, not a control explanation) -->
+  <p class="muted">Passwords are never shown on this page.</p>
+
+  <section id="setup">
+    <h2>1. Where your passwords are</h2>
+    <table><thead><tr><th></th><th>Source</th><th>Belongs to</th><th>Goes to</th><th class="n">Logins</th></tr></thead><tbody id="sources"></tbody></table>
+
+    <h2>2. Add Apple Passwords or another export (optional)</h2>
+    <ol>
+      <li>Open the Passwords app. <button class="plain" id="openApple" type="button">Open it for me</button></li>
+      <li>In the menu bar choose File, then Export All Passwords. Touch ID asks once.</li>
+      <li>Save the file to Downloads, with any Google or other password manager export. NeoVault erases them after the import.</li>
+      <li><button class="plain" id="rescan" type="button">Look again</button></li>
+    </ol>
+
+    <h2>3. Which hat each login goes to</h2>
+    <div class="hats" id="hatTotals"></div>
+    <p class="muted" id="mergeNote"></p>
+    <table><thead><tr><th>Website</th><th>Usernames</th><th class="n">Logins</th><th>Hat</th></tr></thead><tbody id="sites"></tbody></table>
+
+    <div class="bar">
+      <button id="go" type="button">Import</button>
+      <span class="muted" id="status"></span>
+    </div>
+  </section>
+
+  <section id="done">
+    <h2>Done</h2>
+    <p id="result"></p>
+    <p class="muted">You can close this page.</p>
+  </section>
+</main>
+<script>
+const T = new URLSearchParams(location.search).get("t");
+const api = (p, body) => fetch(p + "?t=" + T, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}).then((r) => r.json());
+let state = null, ticks = {}, overrides = {};
+const el = (tag, text) => { const e = document.createElement(tag); if (text != null) e.textContent = text; return e; };
+const hatName = (id) => (state.hats.find((h) => h.id === id) || { name: id }).name;
+
+function render() {
+  const src = document.getElementById("sources"); src.textContent = "";
+  for (const s of state.sources) {
+    const tr = el("tr");
+    const box = el("input"); box.type = "checkbox"; box.checked = ticks[s.id] ?? s.tickedByDefault;
+    box.onchange = () => { ticks[s.id] = box.checked; refresh(); };
+    const td = el("td"); td.append(box); tr.append(td);
+    tr.append(el("td", s.label), el("td", s.person || s.email || (s.kind === "file" ? "a file" : "you")), el("td", hatName(s.hat)));
+    const n = el("td", String(s.count)); n.className = "n"; tr.append(n);
+    src.append(tr);
+  }
+  const p = state.plan;
+  const totals = document.getElementById("hatTotals"); totals.textContent = "";
+  for (const h of state.hats) { const d = el("div"); d.className = "hat"; d.append(el("b", String(p.byHat[h.id] || 0)), el("span", h.name)); totals.append(d); }
+  document.getElementById("mergeNote").textContent = `${p.total} logins found, ${p.merged} duplicates merged, ${p.kept} to import.`;
+  const sites = document.getElementById("sites"); sites.textContent = "";
+  for (const s of p.sites) {
+    const tr = el("tr");
+    tr.append(el("td", s.site), el("td", s.usernames.join(", ")));
+    const n = el("td", String(s.logins)); n.className = "n"; tr.append(n);
+    const sel = el("select");
+    const ids = Object.keys(s.hats);
+    if (ids.length > 1) { const o = el("option", "split: " + ids.map(hatName).join(", ")); o.value = ""; sel.append(o); }
+    for (const h of state.hats) { const o = el("option", h.name); o.value = h.id; sel.append(o); }
+    sel.value = overrides[s.site] || (ids.length > 1 ? "" : ids[0]);
+    sel.onchange = () => { if (sel.value) overrides[s.site] = sel.value; else delete overrides[s.site]; refresh(); };
+    const td = el("td"); td.append(sel); tr.append(td);
+    sites.append(tr);
+  }
+}
+
+async function refresh(rescan) {
+  state = await api(rescan ? "/api/scan" : "/api/plan", { ticks, overrides });
+  render();
+}
+
+document.getElementById("rescan").onclick = () => refresh(true);
+document.getElementById("openApple").onclick = () => api("/api/open-passwords", {});
+document.getElementById("go").onclick = async () => {
+  const b = document.getElementById("go"); b.disabled = true;
+  document.getElementById("status").textContent = "Importing. If the Mac asks to allow access to saved browser passwords, click Always Allow.";
+  const r = await api("/api/import", { ticks, overrides });
+  if (!r.ok) { document.getElementById("status").textContent = r.error; b.disabled = false; return; }
+  document.getElementById("setup").style.display = "none";
+  document.getElementById("done").style.display = "block";
+  document.getElementById("result").textContent = r.message;
+};
+refresh();
+</script>
+</body>
+</html>

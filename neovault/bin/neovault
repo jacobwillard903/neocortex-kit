@@ -1,0 +1,11 @@
+#!/bin/bash
+# The neovault command. exec keeps one process, so the output guard sees the real caller.
+SELF="$0"
+while [ -L "$SELF" ]; do
+  L="$(readlink "$SELF")"
+  case "$L" in /*) SELF="$L" ;; *) SELF="$(dirname "$SELF")/$L" ;; esac
+done
+DIR="$(cd "$(dirname "$SELF")/.." && pwd)"
+NODE_FLAGS=(--no-warnings)
+if ! node -e 'process.exit(typeof WebSocket === "function" ? 0 : 1)' 2>/dev/null; then NODE_FLAGS+=(--experimental-websocket); fi
+exec node "${NODE_FLAGS[@]}" "$DIR/cli.mjs" "$@"

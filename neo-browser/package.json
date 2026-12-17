@@ -1,0 +1,22 @@
+{
+  "name": "neo-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One agent Chrome, one window, every agent a background tab: a launcher and a browser tool server.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "neo-browser": "bin/neo-browser",
+    "neo-browser-mcp": "bin/neo-browser-mcp"
+  },
+  "scripts": {
+    "test": "node --test test/front.test.mjs test/human.test.mjs test/quiet.test.mjs test/driver.test.mjs && node --test test/tidy.test.mjs && node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ghost-cursor": "1.4.2",
+    "patchright-core": "1.64.3"
+  }
+}

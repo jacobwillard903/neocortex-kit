@@ -1,0 +1,6 @@
+{
+  "about": "The shared skills library: skills built for one person, cleaned of their names, data and keys, and shared with everyone. Each skill keeps every version it ever had (skills/<name>/v1, v2, ...); current is the one every computer follows. A pulled version is never used, even by a computer pinned to it. Written only by the promote step; never edit by hand.",
+  "set": "2026-12-07.0",
+  "updated_at": null,
+  "skills": {}
+}

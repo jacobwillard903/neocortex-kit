@@ -1,0 +1,40 @@
+{
+  "about": "The known-good set: the one version of each piece that every NeoCortex Mac updates to. Only the test Mac moves it (update.sh --promote, after a version held a day there with no trouble). It ships with each kit release.",
+  "set": "2026-12-03.2",
+  "promoted_at": "2026-12-03T20:44:05-0500",
+  "pieces": {
+    "t3": {
+      "version": "0.1.13"
+    },
+    "claude-code": {
+      "version": "2.1.333"
+    },
+    "codex": {
+      "version": "0.156.1"
+    },
+    "neo-router": {
+      "version": "1.0.3",
+      "repo": "neocortex-starter/neo-router",
+      "asset": "Neo-Router-{version}.dmg"
+    },
+    "neospeak": {
+      "version": "1.0.0",
+      "repo": "neocortex-starter/neospeak",
+      "asset": "NeoSpeak.dmg"
+    },
+    "neovault": {
+      "version": null
+    },
+    "neo-browser": {
+      "version": null
+    },
+    "neo-tracker": {
+      "version": "1.0.0",
+      "repo": "neocortex-starter/neotracker",
+      "asset": "NeoTracker-{version}.dmg"
+    },
+    "tailscale": {
+      "version": "1.104.7"
+    }
+  }
+}

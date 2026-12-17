@@ -1,0 +1,37 @@
+{
+  "_comment": "NeoCortex estate manifest. Copy this to manifest.json at your estate root and fill every value. The domainFolders array is the authoritative roster of which folders feed the brain; scripts/icm-lint.sh reads it (override the path with the ICM_MANIFEST env var). The brain is the knowledge graph over your WHOLE estate (graphRoot), read in place, minus .graphifyignore. There is no central raw silo. No em or en dashes in public-facing copy (internal docs are exempt).",
+
+  "owner": "OWNER_NAME (your name; shows in personas, UI strings, and recall context)",
+
+  "voiceFile": "personal/voice/constraints.md (path, relative to skeletonRoot or absolute, to your voice constraints; may not exist until you build your voice)",
+
+  "skeletonRoot": "/absolute/path/to/your/estate (the root that holds your organ folders; also the brain graphRoot)",
+
+  "domainFolders": [
+    "domain-one (a folder under skeletonRoot that holds one of your businesses or life areas; this array IS the authoritative roster of what feeds the brain)",
+    "domain-two (each folder you list here must declare a `## Brain wire` block in its CONTEXT.md)"
+  ],
+
+  "_domainFoldersNote": "Optional. Explain any roster choices (why something is in or out).",
+
+  "excludeFromBrain": [
+    "domain-one/private (paths that must NEVER be indexed: secrets, PII, bulk raw)",
+    "scripts", "_harvest", "graphify-out", "_template-organ"
+  ],
+
+  "brain": {
+    "graphifyBin": "/absolute/path/to/graphify (the graphify CLI binary; this is your one brain. Optional until you wire the graph)",
+    "graphRoot": "/absolute/path/to/your/estate (the indexer reads this WHOLE tree in place, minus the ignore file)",
+    "graphPath": "/absolute/path/to/graphify-out/graph.json (the built graph your tools query)",
+    "ignoreFile": "/absolute/path/to/.graphifyignore (the single exclusion mechanism: code, node_modules, build output, images, secrets, _harvest, the index)",
+    "harvestDir": "/absolute/path/to/_harvest (raw noise landing zone a distiller reads; ignored by the graph)",
+    "rebuildCmd": "graphify --update (the command that rebuilds the estate graph in place)"
+  },
+
+  "ledgerPath": "/absolute/path/to/an/operational.db (optional; only if you run an operational engine on top: tasks, queues, usage. This is NOT the brain)",
+
+  "businesses": [
+    { "token": "org-one", "label": "Org One", "icon": "Store", "status": "idle", "_iconNote": "optional block; only if you run a dashboard that renders your org list. icon is any lucide-react name; status is running or idle" },
+    { "token": "org-two", "label": "Org Two", "icon": "Mail", "status": "idle" }
+  ]
+}

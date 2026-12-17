@@ -1,0 +1,932 @@
+{
+  "generatedFrom": "build.mjs",
+  "count": 62,
+  "counts": {
+    "tool": 17,
+    "routine": 3,
+    "utility": 27,
+    "video": 14,
+    "bundled": 1
+  },
+  "skills": [
+    {
+      "slug": "findable",
+      "name": "findable",
+      "tier": "tool",
+      "category": "SEO & Growth",
+      "tagline": "SEO + AI-citation for any page, product, listing, or video.",
+      "description": "Make any web page, product, blog post, local business listing, or YouTube video findable in both Google search AND AI answers (ChatGPT, Perplexity, Google AI Overviews). Point it at a URL or paste the content; it detects the target type, runs the 2026 best-practice checklist for that type, and returns an honest prioritized scorecard plus concrete copy-paste rewrites: title, meta description, headings, citable answer passages, schema, Google Business Profile fields, or video metadata. Use when the user types /findable, or asks to do SEO, optimize a page/product/listing/video for search, improve rankings, get cited by AI, write meta tags or titles, fix on-page SEO, or diagnose why something is not ranking; triggers include 'why isn't this ranking', 'make this page rank', 'optimize this for Google', 'get me cited by ChatGPT'. Works with zero paid APIs. Do NOT use to buy or trade links, spin or mass-generate spam content, cloak, or guarantee a number-one ranking.",
+      "files": [
+        "MODES.md",
+        "RANKING-2026.md",
+        "README.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/findable ~/.claude/skills/findable"
+    },
+    {
+      "slug": "harvest",
+      "name": "harvest",
+      "tier": "tool",
+      "category": "Content",
+      "tagline": "Pull any creator's content (YouTube, Skool, Substack, Reddit, podcasts) into clean markdown.",
+      "description": "Pull any creator's content into clean markdown your AI can read. Point it at a YouTube channel or video, a Skool community, a Substack, a subreddit, or a podcast feed, and it harvests the transcripts/posts as tidy markdown files, ready to summarize, search, or feed into a knowledge base. Use when the user types /harvest, pastes a creator URL and says get this / pull this / grab this / harvest this / rip the transcripts, or asks to ingest a channel, intake a community, or turn a video into text. Self-contained (bundled script, no running server). Do NOT use to download copyrighted media for redistribution, scrape private/paywalled content the user has no access to, or bypass a platform's auth; it pulls publicly accessible content (plus your own authed Skool via your cookie).",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "SOURCES.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/harvest ~/.claude/skills/harvest"
+    },
+    {
+      "slug": "post-repurposer",
+      "name": "post-repurposer",
+      "tier": "tool",
+      "category": "Content",
+      "tagline": "One asset into platform-native posts for every channel.",
+      "description": "Turn one piece of source content (a video transcript, podcast, blog post, or long note) into platform-native posts for X, LinkedIn, Instagram, TikTok, YouTube, and a newsletter blurb. Each output follows that platform's real format and length rules, not one caption pasted everywhere. Use when the user types /post-repurposer, asks to repurpose, atomize, or turn one thing into many posts, to draft social copy from a transcript or article, or says things like 'turn this video into posts', 'make social posts from this transcript', 'repurpose this article'. Use it even when they do not name the skill but paste long-form content and want it turned into platform posts. Generates drafts only; it does not publish. Do NOT use to write original posts from scratch (no source content) or to schedule/publish anything.",
+      "files": [
+        "PLATFORMS.md",
+        "README.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/post-repurposer ~/.claude/skills/post-repurposer"
+    },
+    {
+      "slug": "not-ai-voice",
+      "name": "not-ai-voice",
+      "tier": "tool",
+      "category": "Writing",
+      "tagline": "Strip the AI tells and rewrite in your own voice.",
+      "description": "Rewrite text so it reads human, then bend it to the user's voice. Use when the user types /not-ai-voice or says humanize this, make it sound like me, kill the AI tells, de-slop this. Not for code, quotes, or legal text.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "VOICE.md"
+      ],
+      "install": "cp -r skills/not-ai-voice ~/.claude/skills/not-ai-voice"
+    },
+    {
+      "slug": "presentable",
+      "name": "presentable",
+      "tier": "tool",
+      "category": "Writing",
+      "tagline": "Make anything client-facing human-sounding AND built to convince.",
+      "description": "Make any outward text ready to send: no AI tells, in the right person's voice, and built to make the reader act. Use when the user types /presentable or /not-ai-voice, or says make this presentable, client-ready, humanize this, make it sound like me, kill the AI tells, punch this up, make this land, would you reply to this, or pastes an email, reply, proposal, post, bio, DM or page copy that a client, lead, customer, boss or the public will read. Not for internal docs, code, quotes or legal text.",
+      "files": [
+        "README.md",
+        "RULES.md",
+        "SKILL.md",
+        "VOICE.md"
+      ],
+      "install": "cp -r skills/presentable ~/.claude/skills/presentable"
+    },
+    {
+      "slug": "unslop",
+      "name": "unslop",
+      "tier": "tool",
+      "category": "Writing",
+      "tagline": "Cut the AI tells from any draft before it leaves the terminal.",
+      "thirdParty": "unslop by Lauren Tan (pstack), under its MIT license.",
+      "description": "Cut AI tells from any writing. Use on every draft that leaves the terminal, and when the user says unslop, de-slop, kill the AI tells.",
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/unslop ~/.claude/skills/unslop"
+    },
+    {
+      "slug": "voice-builder",
+      "name": "voice-builder",
+      "tier": "tool",
+      "category": "Writing",
+      "tagline": "Learn your writing voice from sent mail into a reusable profile.",
+      "description": "Learn one specific person's writing voice from their own sent emails and emit a reusable voice profile (tone.md, format-patterns.md, constraints.md) that any Claude or Claude Code setup can point at, so every text output sounds like that person. Use when the user types /voice-builder, or whenever the user wants to build my voice, learn my writing voice, profile my tone, make a voice file, capture how I write, train a voice from my sent mail, or set up a voice profile, even if they only describe the goal (every email should sound like me) without naming the skill. This is a one-time, re-runnable profiler that CREATES the profile from real sent mail; the presentable skill CONSUMES it to rewrite text. Not a per-message rewriter, and not for de-slopping to a generic human voice.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "references",
+        "scripts",
+        "templates"
+      ],
+      "install": "cp -r skills/voice-builder ~/.claude/skills/voice-builder"
+    },
+    {
+      "slug": "blueprint",
+      "name": "blueprint",
+      "tier": "tool",
+      "category": "Strategy",
+      "tagline": "Turn a business profile into a prioritized, build-first AI plan (pairs with offload).",
+      "description": "Turn a finished /offload profile into an Automation Blueprint: ranked AI opportunities, build-vs-buy per item, a 30/60/90 plan. Use when the user types /blueprint or asks for a blueprint, automation plan, or roadmap from an offload profile.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "examples",
+        "references"
+      ],
+      "install": "cp -r skills/blueprint ~/.claude/skills/blueprint"
+    },
+    {
+      "slug": "offload",
+      "name": "offload",
+      "tier": "tool",
+      "category": "Knowledge",
+      "tagline": "Grill yourself to offload a business or project into structured docs, no advice, just extraction.",
+      "description": "Interview the user to offload a business, idea, or project from his head into a structured profile/ folder. Use when the user types /offload or says grill me, interview me, brain dump my idea, get this out of my head, map my business.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "examples",
+        "references"
+      ],
+      "install": "cp -r skills/offload ~/.claude/skills/offload"
+    },
+    {
+      "slug": "receipt-to-books",
+      "name": "receipt-to-books",
+      "tier": "tool",
+      "category": "Finance & Admin",
+      "tagline": "A folder of receipts into categorized bookkeeping.",
+      "description": "Turn a folder of receipt and invoice images or PDFs into clean bookkeeping. Reads each receipt, extracts vendor, date, total, tax, and payment method, categorizes it into IRS Schedule C expense buckets, and writes a single tidy CSV plus a short note for the accountant. Use when the user types /receipt-to-books, asks to do bookkeeping, categorize expenses, process receipts, or prep for taxes from a pile of receipt files, or says things like 'do my books for this folder', 'categorize these receipts', 'turn these receipts into a spreadsheet'. Use it even when they do not name the skill but point at a folder of receipts or invoices wanting them organized for taxes or an accountant. Do NOT use to file taxes or give legal/tax advice; this prepares data for a human bookkeeper or accountant.",
+      "files": [
+        "CATEGORIES.md",
+        "README.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/receipt-to-books ~/.claude/skills/receipt-to-books"
+    },
+    {
+      "slug": "neocortex-design",
+      "name": "neocortex-design",
+      "tier": "tool",
+      "category": "Design",
+      "tagline": "The design system for NeoCortex-style product screens: dashboards, panes, tables, forms.",
+      "description": "The one design entry. Product UI (dashboards, panes, tables, forms, hub screens) on Next.js, React, Tailwind, shadcn, and through it the human-made web look and visual direction for new UI. Use for any NeoCortex, hub or HomeBase front end, or any web UI design, even when the user does not say design.",
+      "files": [
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/neocortex-design ~/.claude/skills/neocortex-design"
+    },
+    {
+      "slug": "not-ai-design",
+      "name": "not-ai-design",
+      "tier": "tool",
+      "category": "Design",
+      "tagline": "Build web UI that looks human-made, not AI-generated.",
+      "description": "House design system for web UI that looks human-made, not AI-templated: marketing sites, product apps, dashboards, components. Use for any non-NeoCortex web UI build, review, or polish, or when the user says make it look less AI-generated.",
+      "files": [
+        "SKILL.md",
+        "assets",
+        "presets",
+        "references"
+      ],
+      "install": "cp -r skills/not-ai-design ~/.claude/skills/not-ai-design"
+    },
+    {
+      "slug": "fleet",
+      "name": "fleet",
+      "tier": "tool",
+      "category": "Agents",
+      "tagline": "Split a long list of asks into groups that share no file and run each group as a child task of this thread, each owning its fix end to end.",
+      "description": "Split a long list of asks into groups that share no file and run each group as a child task of this thread (T3 delegate_task), each owning its fix end to end; this thread checks every result and writes the one last line. Use when the user types /fleet or /fleet plan, hands over a long list of changes, or says fleet up, split this list, how many threads do I need, sort this list.",
+      "files": [
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/fleet ~/.claude/skills/fleet"
+    },
+    {
+      "slug": "teach",
+      "name": "teach",
+      "tier": "tool",
+      "category": "Learning",
+      "tagline": "Turn a recorded lecture and board photos into filed, studiable class notes and a lesson page.",
+      "description": "Turn a recorded class lecture (Granola transcript, board photos, handwritten notes) into filed, studiable class notes. Use when the user types /teach or asks to file, clean up, or study a lecture recording.",
+      "files": [
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/teach ~/.claude/skills/teach"
+    },
+    {
+      "slug": "tutor",
+      "name": "tutor",
+      "tier": "tool",
+      "category": "Learning",
+      "tagline": "A one-on-one tutor: probe what you know, plan the path as a graph, teach one checked step at a time.",
+      "description": "Teach the user a topic live, one-on-one: probe what they know with graded multiple-choice questions, plan the path as a Mermaid dependency graph with fact-checked steps, then teach one step at a time with pictures and a check question per step. Use when the user types /tutor, says Use NeoSchool, teach me, help me learn or understand, explain this for class, study with me, or quiz me into a topic, for NeoSchool or any university class. Not for filing a lecture recording (that is /teach) and never for doing their graded work.",
+      "files": [
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/tutor ~/.claude/skills/tutor"
+    },
+    {
+      "slug": "gmail",
+      "name": "gmail",
+      "tier": "tool",
+      "category": "Mail & Calendar",
+      "tagline": "Gmail, Calendar and Drive across several Google accounts from one local command. Needs a one-time Google sign-in setup (in the skill).",
+      "description": "Local multi-account Google CLI for Gmail, Calendar, and Drive. Use when a task needs email, calendar, or Drive on a specific account (one per venture, school, or personal use).",
+      "files": [
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/gmail ~/.claude/skills/gmail"
+    },
+    {
+      "slug": "router",
+      "name": "router",
+      "tier": "tool",
+      "category": "Apps",
+      "tagline": "Run Neo Router from the chat: accounts, quotas, the pool, pinning a window to one login. Needs Neo Router.",
+      "description": "Operate Neo Router, the account router. Use for /router, /router on, /router off, /switch, /whoami, the Neo Router Mac app, which account is serving this window, switching a window between the shared pool and a subscription login, disabling the proxy or aggregate key, selecting a personal account, account quotas, and the recorder.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/router ~/.claude/skills/router"
+    },
+    {
+      "slug": "business-doctor",
+      "name": "business-doctor",
+      "tier": "routine",
+      "category": "Strategy",
+      "tagline": "An outside growth consultant that finds your #1 constraint.",
+      "description": "A sharp outside growth consultant pointed at one company's folder: surveys the whole business bird's-eye, finds the single biggest constraint throttling growth, writes a dated note on what is going wrong and what to fix first, and proposes concrete doc-level fixes to apply on approval. Built to run nightly and remember what it already said. Use when the user types /business-doctor or /business-doctor apply, or wants a business audit, a growth diagnosis, an outside opinion on their company, a 'where am I going wrong / where are the gaps / where am I wasting time' review, a nightly or scheduled consultant, or asks to diagnose a business or apply fixes from a prior diagnosis. Thinks like Alex Hormozi: one binding constraint at a time, ranked by impact vs effort, every claim grounded in a real fact from the folder. Diagnoses read-only and changes files only after approval; never touches live external systems or sends anything. Do NOT use to audit code or repo structure, or to send outreach.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/business-doctor ~/.claude/skills/business-doctor"
+    },
+    {
+      "slug": "neo",
+      "name": "neo",
+      "tier": "routine",
+      "category": "Structure",
+      "tagline": "Audit and fix your repo's structure; runs nightly or on /neo.",
+      "description": "Audit and fix the estate's ICM structure: routers, contracts, misfiled or orphaned files; nightly janitor mode. Use when the user types /neo or says check repo structure, this repo is a mess, files land in the wrong folder, tidy the knowledge base. Not for app code.",
+      "files": [
+        "ICM.md",
+        "README.md",
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/neo ~/.claude/skills/neo"
+    },
+    {
+      "slug": "code-doctor",
+      "name": "code-doctor",
+      "tier": "routine",
+      "category": "Security",
+      "tagline": "Find security holes in an AI-built app; auto-fix the safe stuff, flag the rest in plain English.",
+      "description": "Scan an app you built with AI for security holes and dangerous mistakes, then fix the safe ones and explain the rest in plain English. Built for non-coders: finds exposed API keys and secrets, missing logins and access control, injection and XSS, public databases and buckets, missing security headers, leftover debug code, and vulnerable dependencies. It auto-fixes only mechanical, reversible things (gitignore, untracking build files); it NEVER rewrites security logic on its own and instead flags it with a clear 'what could happen' and 'what to do'. Use when the user types /code-doctor, asks to check or harden an app's security, find vulnerabilities, see if their code is safe to launch, check for leaked keys, or audit a vibe-coded project. Use it even when they do not name the skill but ask 'is my app safe to ship', 'did I leak my API key', or 'can someone hack this'. Do NOT use to write new features or as a guarantee the app is secure.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "VULNERABILITIES.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/code-doctor ~/.claude/skills/code-doctor"
+    },
+    {
+      "slug": "grill-me",
+      "name": "grill-me",
+      "tier": "utility",
+      "category": "Strategy",
+      "tagline": "Slash-only door into grilling: type /grill-me.",
+      "thirdParty": "Matt Pocock's skills, under their MIT license.",
+      "description": "A relentless interview to sharpen a plan or design.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/grill-me ~/.claude/skills/grill-me"
+    },
+    {
+      "slug": "grilling",
+      "name": "grilling",
+      "tier": "utility",
+      "category": "Strategy",
+      "tagline": "Get grilled on a plan or design: numbered rounds of questions, each with a recommended answer.",
+      "thirdParty": "Matt Pocock's skills, under their MIT license.",
+      "description": "Grill the user relentlessly about a plan, decision, or design. Use when the user types /grill-me or /grilling, or asks to stress-test or grill a plan, decision, or design. Not for brain-dumping a business or idea into a profile folder (that is offload, which owns plain \"grill me\").",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/grilling ~/.claude/skills/grilling"
+    },
+    {
+      "slug": "live",
+      "name": "live",
+      "tier": "utility",
+      "category": "Engineering",
+      "tagline": "Is it live? One line with proof: on a branch, on main, or served in production.",
+      "description": "Answer 'is it live?' in one line with proof: which of the three steps a change is at (on a branch, on main as a sha not live yet, or live because production serves a sha that contains it, checked HH:MM), or whether a local service restarted after a commit and answers on its port. Use when the user types /live, or asks is it live, is it deployed, did it ship, is the fix on prod, is PR 123 live, is that on main yet, did the local app pick it up.",
+      "files": [
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/live ~/.claude/skills/live"
+    },
+    {
+      "slug": "sharpen",
+      "name": "sharpen",
+      "tier": "utility",
+      "category": "Prompting",
+      "tagline": "Clean a brain-dump into one sharp prompt, one shot.",
+      "description": "Take a rough brain-dump typed or pasted into the terminal and clean it up into one clear, complete, well-structured prompt, fast and in one shot. For people who want to dump their thoughts and not fuss with prompt craft. Use when the user types /sharpen, or says things like \"sharpen this\", \"clean this up\", \"tidy this prompt\", \"make this clearer\", \"fix my prompt\", \"turn this brain dump into a real prompt\", or pastes a messy rambling request and wants a sharper version. Use it even when they do not name the skill but clearly want a vague brain-dump turned into a clean prompt. Do NOT use it to execute the request itself or to write marketing copy; this skill produces a cleaned-up prompt, not the answer to it.",
+      "files": [
+        "README.md",
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/sharpen ~/.claude/skills/sharpen"
+    },
+    {
+      "slug": "bro",
+      "name": "bro",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Cut the last reply to the outcome, what is needed from you, and what is left.",
+      "description": "Cut the previous reply to the outcome, what is needed from the user, and what is left. Use only when the user types /bro.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/bro ~/.claude/skills/bro"
+    },
+    {
+      "slug": "clearable",
+      "name": "clearable",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Which windows can I close? Every recent session by state, with its last line. One-time hook setup (in the skill).",
+      "description": "List every recent Claude and Codex session by state (done and safe to clear, needs you, working or unclear) with its last line, so the user can close windows without asking each one. Use when the user types /clearable or asks which windows can I close, what can I clear, are my sessions done, what is every agent doing.",
+      "files": [
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/clearable ~/.claude/skills/clearable"
+    },
+    {
+      "slug": "done",
+      "name": "done",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Pre-/new closeout: commit, save memory, finish loose ends safely.",
+      "description": "Closeout before a wipe. Use when the user types /done or /memorize, or says 'remember this', 'save this before I /new', 'anything to do before I clear', 'commit that to memory', or is about to /new or /clear. Scans the whole chat, DOES every closeout item (commit, memory, knowledge, skills, rules, tasks, cleanup), then prints the green marker.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/done ~/.claude/skills/done"
+    },
+    {
+      "slug": "handoff",
+      "name": "handoff",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Write a handoff doc so a fresh session picks up where you left off.",
+      "description": "Write a handoff doc so a fresh session resumes exactly here, with the claude --resume line for this session at the top. Use when the user types /handoff or /resy, or says make a handoff, resume card, how do I pick this session back up, save context before I start over, hand this off so I can clear.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/handoff ~/.claude/skills/handoff"
+    },
+    {
+      "slug": "handon",
+      "name": "handon",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Resume work from a handoff document.",
+      "description": "Resume from a handoff doc. Use when the user types /handon PATH or says pick up from this handoff, resume from HANDOFF.md, continue where the last session left off.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/handon ~/.claude/skills/handon"
+    },
+    {
+      "slug": "id",
+      "name": "id",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Print and copy this session's name and address so other agents can reach it.",
+      "description": "Print and copy this session's identity line (session name, socket, session id). Use when the user types /id or asks who are you, what is your session name, identify yourself.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/id ~/.claude/skills/id"
+    },
+    {
+      "slug": "open",
+      "name": "open",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Open the last thing the agent made, without hunting for its path.",
+      "description": "Open the latest local deliverable or a named local file. Use only when the user types /open or says open that, open the last thing, show me that file.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/open ~/.claude/skills/open"
+    },
+    {
+      "slug": "resy",
+      "name": "resy",
+      "tier": "utility",
+      "category": "Session",
+      "tagline": "Alias for a quick handoff with the resume line on top.",
+      "description": "Alias. Use when the user types /resy or says resume card. Runs /handoff --quick; the claude --resume line for this session is the first line of that file.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/resy ~/.claude/skills/resy"
+    },
+    {
+      "slug": "env",
+      "name": "env",
+      "tier": "utility",
+      "category": "Setup",
+      "tagline": "Store and use API keys via the macOS Keychain, never in chat.",
+      "description": "Store or use a secret from the macOS Keychain without pasting it in chat. Use when the user types /env, wants to add, store, list, or delete an API key, token, or password, or hits a missing-credential error.",
+      "files": [
+        "README.md",
+        "SECURITY.md",
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/env ~/.claude/skills/env"
+    },
+    {
+      "slug": "finish-setup",
+      "name": "finish-setup",
+      "tier": "utility",
+      "category": "Setup",
+      "tagline": "Set up the rest of the package by talking, once: memory, passwords, AI accounts, the agent browser, the phone, talk to type.",
+      "description": "Finish setting up the NeoCortex package after the folders exist: memory (recall, the brain tool, rule cards), safety guards, reply rules and the session board, the plain-words talk style and settings, NeoVault (passwords), Neo Router (AI accounts), Neo Browser (a signed-in browser for agents), Tailscale and the phone, NeoSpeak (talk to type), NeoTracker, upkeep jobs, and four yes or no questions: talking out loud with the agent, a daily folder backup to their own GitHub, notes from your chats, and night brain updates. Runs each remaining step once through the kit's setup script, skips every step already done, and asks the person only for their hands (a sign-in, a click, a phone scan). Use when the user types /finish-setup, or says finish setup, set up the rest, what is left to set up, connect my AI accounts, set up my passwords, set up my phone, turn night brain updates on or off, keep my brain up to date, turn notes from my chats on or off, turn backup on or off, turn voice on or off, turn off upkeep, turn off plain words, or when the first chat hands over after the install interview.",
+      "files": [
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/finish-setup ~/.claude/skills/finish-setup"
+    },
+    {
+      "slug": "update",
+      "name": "update",
+      "tier": "utility",
+      "category": "Setup",
+      "tagline": "One command updates the whole package to the tested versions, and never restarts the chat app mid-chat.",
+      "description": "Update the whole NeoCortex package with one command: the chat app, the agents, the kit's skills and template, Neo Router, NeoSpeak, NeoVault, Neo Browser, NeoTracker and Tailscale, each to the tested version. The chat app restarts only when no chat is running; while one runs, it waits and updates by itself after. Never overwrites a file the person changed. Use when the user types /update, or says update everything, update the fleet, are there updates, check for updates, is everything up to date, update T3, update the chat app, install the latest.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/update ~/.claude/skills/update"
+    },
+    {
+      "slug": "welcome",
+      "name": "welcome",
+      "tier": "utility",
+      "category": "Setup",
+      "tagline": "A five-minute tour for someone new: chats, how to talk to them, /offload, where things get filed, what the package does.",
+      "description": "A five-minute welcome tour of NeoCortex for someone who has only used an AI chat app: what a chat thread is, how to talk to it, /offload to brain dump, where things get filed, and what each piece of the package does for them. Use when the user types /welcome, or says give me the tour, how does this work, what is all this, what do I do now, I am new, or when finish-setup hands over at the end of the first chat.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/welcome ~/.claude/skills/welcome"
+    },
+    {
+      "slug": "babysit-pr",
+      "name": "babysit-pr",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Watch a PR through review and CI until it is ready. Uses T3 Code's PR watch there, a bundled wait script elsewhere.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "scripts"
+      ],
+      "install": "cp -r skills/babysit-pr ~/.claude/skills/babysit-pr"
+    },
+    {
+      "slug": "council",
+      "name": "council",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Say \"council\" for three reviewers from different model providers, scored in one table. Runs best in T3 Code; elsewhere it uses your own agent tool.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Trigger this if the user says 'council'.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/council ~/.claude/skills/council"
+    },
+    {
+      "slug": "file-pr",
+      "name": "file-pr",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "File a short, clear pull request that matches the repo's conventions.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "File a concise pull request. Use when the user asks to file, open, or create a PR.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/file-pr ~/.claude/skills/file-pr"
+    },
+    {
+      "slug": "full-send",
+      "name": "full-send",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Say \"full send\" and the agent takes the work to a merged PR on its own. Its review step names tstack's sol-loop, which is not included; one reviewer agent works in its place.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Trigger this if the user says 'full send'.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/full-send ~/.claude/skills/full-send"
+    },
+    {
+      "slug": "full-stop",
+      "name": "full-stop",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Say \"full stop\": the same end-to-end work as full send, stopping with the PR ready for you to merge.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Trigger this if the user says 'full stop', even as a closing \"Full stop.\" that reads like emphasis.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/full-stop ~/.claude/skills/full-stop"
+    },
+    {
+      "slug": "leaving-pr-comments",
+      "name": "leaving-pr-comments",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Every GitHub comment an agent posts says which model wrote it on your behalf.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Use whenever leaving comments on GitHub.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/leaving-pr-comments ~/.claude/skills/leaving-pr-comments"
+    },
+    {
+      "slug": "modernize",
+      "name": "modernize",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Bring an old PR up to date and decide to keep, rework or close it.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": ">-",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents"
+      ],
+      "install": "cp -r skills/modernize ~/.claude/skills/modernize"
+    },
+    {
+      "slug": "takeover",
+      "name": "takeover",
+      "tier": "utility",
+      "category": "Agents",
+      "tagline": "Take over a PR, branch or agent thread and finish it, keeping the original credit.",
+      "thirdParty": "tstack by Theo Browne, under its MIT license.",
+      "description": "Take over existing work. Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/takeover ~/.claude/skills/takeover"
+    },
+    {
+      "slug": "switch",
+      "name": "switch",
+      "tier": "utility",
+      "category": "Apps",
+      "tagline": "Move this conversation to your own subscription login and leave the original running. Needs Neo Router.",
+      "description": "Alias for the safe /router subscription switch. Use when the user types /switch or asks to swap to a personal Claude subscription account.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/switch ~/.claude/skills/switch"
+    },
+    {
+      "slug": "t3",
+      "name": "t3",
+      "tier": "utility",
+      "category": "Apps",
+      "tagline": "Pair a phone, restart, update and add projects to the T3 Code server on your Mac. Needs T3 Code.",
+      "description": "Operate the T3 Code server on your Mac: pair a phone or browser, mint a pairing link, restart or update the service, add a project, list or revoke devices, check status. Use when the user types /t3 or says pair my phone, t3 link, t3 restart, add this repo to t3, t3 status.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/t3 ~/.claude/skills/t3"
+    },
+    {
+      "slug": "whoami",
+      "name": "whoami",
+      "tier": "utility",
+      "category": "Apps",
+      "tagline": "Which account is serving this window, and how it connects. Needs Neo Router.",
+      "description": "Say which pool account is serving THIS window, and how it connects. Use when the user types /whoami or asks which account am I on, who is serving this window, am I on the pool or my own login.",
+      "files": [
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/whoami ~/.claude/skills/whoami"
+    },
+    {
+      "slug": "brag",
+      "name": "brag",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Turn the project you just built into a short, shareable launch video.",
+      "thirdParty": "brag by Shunit Haviv Hakimi, under its MIT license; music by Sascha Ende (CC BY 4.0), sound effects by Kenney (CC0).",
+      "description": "Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says \"/brag\", \"let's brag about this\", \"make a launch video\", \"turn this into a video\", or wants to share what they built. Reads the project code directly — no live URL or screenshots needed.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "assets",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/brag ~/.claude/skills/brag"
+    },
+    {
+      "slug": "general-video",
+      "name": "general-video",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Custom compositions when no specialized workflow fits: reels, montages, title cards.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": ">",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "scripts",
+        "sub-agents"
+      ],
+      "install": "cp -r skills/general-video ~/.claude/skills/general-video"
+    },
+    {
+      "slug": "hyperframes",
+      "name": "hyperframes",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "The entry point for any video: picks and installs the right workflow, then routes the work.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "assets",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/hyperframes ~/.claude/skills/hyperframes"
+    },
+    {
+      "slug": "hyperframes-animation",
+      "name": "hyperframes-animation",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Motion rules, scene blueprints, transitions and runtime adapters.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "adapters",
+        "blueprints",
+        "blueprints-index.md",
+        "examples",
+        "references",
+        "rules",
+        "rules-index.md",
+        "scripts",
+        "techniques.md",
+        "transitions"
+      ],
+      "install": "cp -r skills/hyperframes-animation ~/.claude/skills/hyperframes-animation"
+    },
+    {
+      "slug": "hyperframes-audio",
+      "name": "hyperframes-audio",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Mix audio already in a composition: fades, ducking, effects, buses.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": ">",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/hyperframes-audio ~/.claude/skills/hyperframes-audio"
+    },
+    {
+      "slug": "hyperframes-cli",
+      "name": "hyperframes-cli",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "The command line loop: preview, check, render, publish.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/hyperframes-cli ~/.claude/skills/hyperframes-cli"
+    },
+    {
+      "slug": "hyperframes-core",
+      "name": "hyperframes-core",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "The composition contract: one renderable HTML video project.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Read before writing composition HTML.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/hyperframes-core ~/.claude/skills/hyperframes-core"
+    },
+    {
+      "slug": "hyperframes-creative",
+      "name": "hyperframes-creative",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Creative direction: palettes, type, pacing, narration, beats.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "frame-presets",
+        "palettes",
+        "references",
+        "scripts",
+        "templates"
+      ],
+      "install": "cp -r skills/hyperframes-creative ~/.claude/skills/hyperframes-creative"
+    },
+    {
+      "slug": "hyperframes-keyframes",
+      "name": "hyperframes-keyframes",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Seek-safe camera moves, zooms, punch-ins and reframes.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": ">",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "agents",
+        "references"
+      ],
+      "install": "cp -r skills/hyperframes-keyframes ~/.claude/skills/hyperframes-keyframes"
+    },
+    {
+      "slug": "hyperframes-registry",
+      "name": "hyperframes-registry",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Find and wire ready-made blocks and effects before hand-building one.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "examples",
+        "references"
+      ],
+      "install": "cp -r skills/hyperframes-registry ~/.claude/skills/hyperframes-registry"
+    },
+    {
+      "slug": "hyperframes-studio",
+      "name": "hyperframes-studio",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Work with a person in Studio: plan, storyboard, a timeline that reads well.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": ">",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md"
+      ],
+      "install": "cp -r skills/hyperframes-studio ~/.claude/skills/hyperframes-studio"
+    },
+    {
+      "slug": "media-use",
+      "name": "media-use",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Every media need in one place: music, sound effects, images, voice, captions, color grades.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.",
+      "files": [
+        ".gitignore",
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "audio",
+        "luts",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/media-use ~/.claude/skills/media-use"
+    },
+    {
+      "slug": "reverse-any-video",
+      "name": "reverse-any-video",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Rebuild any video file as an editable project, checked against the original frame by frame.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/reverse-any-video ~/.claude/skills/reverse-any-video"
+    },
+    {
+      "slug": "style-sampling",
+      "name": "style-sampling",
+      "tier": "video",
+      "category": "Video",
+      "tagline": "Make a new episode in a proven video style on your own topic.",
+      "thirdParty": "HyperFrames by HeyGen, under its Apache-2.0 license.",
+      "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", 「用这个风格做一集」. One video to copy is reverse-any-video.",
+      "files": [
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references"
+      ],
+      "install": "cp -r skills/style-sampling ~/.claude/skills/style-sampling"
+    },
+    {
+      "slug": "graphify",
+      "name": "graphify",
+      "tier": "bundled",
+      "category": "Knowledge",
+      "tagline": "Turns the whole file tree into a queryable knowledge graph. This is the brain the rest of the system reads before it acts.",
+      "thirdParty": "graphify by Safi Shamsi, under its MIT license.",
+      "description": "Operate on the graphify brain itself: build, rebuild, update, ingest, export, cluster, query, path, explain, watch. Use when the user types /graphify or asks for one of those graph operations. Not for ordinary recall.",
+      "files": [
+        ".graphify_version",
+        "LICENSE",
+        "NOTICE.md",
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "install": "cp -r skills/graphify ~/.claude/skills/graphify"
+    }
+  ]
+}

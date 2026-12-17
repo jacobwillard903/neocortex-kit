@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "about": "Your hats. A hat is one identity: its own vault folder here and its own browser for agents. folders: the folders in your NeoCortex whose agents wear this hat (any other folder wears the default). accounts: your own sign-in emails for the hat. emailDomains and domains: where an imported login goes when its source does not decide. browserFolders: name starts of agent browser folders that belong to the hat. Add a hat for each business, then run neovault init again.",
+  "owner": {
+    "name": "Owner",
+    "vaultEmail": "owner@neovault.local",
+    "emails": []
+  },
+  "default": "me",
+  "hats": [
+    {
+      "id": "me",
+      "name": "Me",
+      "folders": [],
+      "accounts": [],
+      "emailDomains": [],
+      "domains": [],
+      "browserFolders": []
+    }
+  ]
+}

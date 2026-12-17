@@ -1,0 +1,119 @@
+/* not-ai-design base CSS — fonts, component classes, motion, reduced-motion.
+   Pairs with tailwind.tokens.js (the `house` preset). Drop in at your CSS entry.
+   Motion keyframes are prefixed `st-`; everything is opacity/transform only and
+   flattened by the reduced-motion query at the bottom. */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; }
+
+/* thin scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+*::-webkit-scrollbar { height: 8px; width: 8px; }
+*::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+@layer utilities {
+  .hide-scrollbar { scrollbar-width: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@layer components {
+  .card { @apply rounded-lg bg-white border border-slate-200; }
+  .label { @apply block text-[11px] font-semibold uppercase tracking-[0.04em] text-slate-500 mb-1.5; }
+  /* tabular figures so number columns align */
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* loading skeleton block */
+  .skeleton { @apply rounded bg-slate-200/70; animation: nai-pulse 1.4s ease-in-out infinite; }
+  /* 16px on mobile so iOS Safari does not auto-zoom on focus; 14px at sm+ */
+  .input {
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-800
+      outline-none transition focus:border-ink-500 focus-visible:ring-2 focus-visible:ring-ink-200
+      placeholder:text-slate-400 sm:text-sm;
+  }
+  select.input, textarea.input, select:not(.input), textarea:not(.input) { font-size: 16px; }
+  @media (min-width: 640px) {
+    select.input, textarea.input { font-size: 0.875rem; }
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold
+      transition active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-300 focus-visible:ring-offset-2;
+  }
+  .btn-primary { @apply btn bg-ink-900 text-white hover:bg-ink-800; }
+  .btn-accent  { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost   { @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold; }
+}
+
+@layer utilities {
+  .hover-lift { @apply transition duration-200 ease-out; }
+  .hover-lift:hover { @apply -translate-y-0.5 shadow-lift; }
+  .press { @apply transition active:scale-[.99]; }
+  /* default-smooth interactive transitions everywhere */
+  a, button, [role='button'], .nav-item, select {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  /* every table row gets a subtle hover wash (no opt-in) */
+  tbody tr { transition: background-color 140ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+  tbody tr:hover { background-color: theme('colors.slate.50'); }
+}
+
+/* ---- motion: fast, subtle, CSS-only, reduced-motion gated ---------------- */
+@keyframes nai-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nai-rise    { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: translateY(0); } }
+@keyframes nai-pop     { 0% { opacity: 0; transform: scale(.96); } 60% { opacity: 1; transform: scale(1.01); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes nai-slide-up{ from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nai-shimmer { 0% { transform: translateX(-130%) skewX(-12deg); } 100% { transform: translateX(230%) skewX(-12deg); } }
+@keyframes nai-pulse   { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* keyboard focus only — a crisp accent ring */
+:focus-visible {
+  outline: 2px solid theme('colors.ink.400');
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer utilities {
+  .animate-fade-in  { animation: nai-fade-in .35s ease both; }
+  .animate-rise     { animation: nai-rise .4s cubic-bezier(.22,.61,.36,1) both; }
+  .animate-pop      { animation: nai-pop .28s cubic-bezier(.22,.61,.36,1) both; }
+  .animate-slide-up { animation: nai-slide-up .32s cubic-bezier(.22,.61,.36,1) both; }
+  .animate-route    { animation: nai-rise .34s cubic-bezier(.22,.61,.36,1) both; }
+
+  /* stagger reveal: parent gets .stagger, children get .stagger-item */
+  .stagger > .stagger-item { animation: nai-rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  .stagger > .stagger-item:nth-child(1)  { animation-delay: .02s; }
+  .stagger > .stagger-item:nth-child(2)  { animation-delay: .06s; }
+  .stagger > .stagger-item:nth-child(3)  { animation-delay: .10s; }
+  .stagger > .stagger-item:nth-child(4)  { animation-delay: .14s; }
+  .stagger > .stagger-item:nth-child(5)  { animation-delay: .18s; }
+  .stagger > .stagger-item:nth-child(6)  { animation-delay: .22s; }
+  .stagger > .stagger-item:nth-child(7)  { animation-delay: .26s; }
+  .stagger > .stagger-item:nth-child(8)  { animation-delay: .30s; }
+  .stagger > .stagger-item:nth-child(9)  { animation-delay: .34s; }
+  .stagger > .stagger-item:nth-child(n+10) { animation-delay: .38s; }
+
+  /* rare highlight sweep — use almost never (one featured stat) */
+  .shimmer-sweep { animation: nai-shimmer 3.4s ease-in-out 0.6s infinite; }
+
+  /* bars grow 0 -> their inline width */
+  .bar-grow { transition: width .7s cubic-bezier(.22,.61,.36,1); }
+}
+
+/* Respect reduced-motion: flatten everything. Non-negotiable. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

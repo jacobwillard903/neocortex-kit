@@ -1,0 +1,14 @@
+NeoVault runs two open source programs, unchanged, at the versions in pins.json.
+
+Vaultwarden, an alternative server for the Bitwarden client API.
+  License: GNU Affero General Public License v3.0
+  Source: https://github.com/dani-garcia/vaultwarden (the exact commit is in pins.json)
+  NeoVault builds it from that source with no changes. scripts/build-vaultwarden.sh
+  shows how; a downloaded build is made the same way and is checked by its sha256.
+
+Bitwarden web vault, as packaged for Vaultwarden.
+  License: GNU General Public License v3.0
+  Source: https://github.com/bitwarden/clients and https://github.com/dani-garcia/bw_web_builds
+
+Bitwarden is a trademark of Bitwarden Inc. NeoVault is not made by or affiliated
+with Bitwarden Inc. or the Vaultwarden project.

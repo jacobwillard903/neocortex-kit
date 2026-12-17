@@ -1,0 +1,53 @@
+# .graphifyignore - the ONE exclusion list for the estate-wide brain.
+# The indexer reads the whole estate IN PLACE except what is listed here.
+# Rule: exclude everything that is NOT knowledge (code, build output, images,
+# secrets, raw noise, the generated index).
+
+# --- runtime machinery, if you add any (code + operational state, not knowledge) ---
+_runtime/
+scripts/
+
+# --- raw noise landing zone (a distiller reads this; the graph does not) ---
+_harvest/
+
+# --- generated index excludes itself ---
+graphify-out/
+
+# --- the organ template (placeholders, not knowledge) ---
+_template-organ/
+
+# --- deploy-link metadata (hosting CLI state, not knowledge) ---
+# note: the matcher needs both lines; **/ does not match at root
+.vercel/
+**/.vercel/
+
+# --- dependency + build output ---
+**/node_modules/
+**/.next/
+**/dist/
+**/build/
+**/.turbo/
+**/.venv/
+**/__pycache__/
+
+# --- images (vision noise, not text knowledge) ---
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.svg
+**/*.webp
+**/*.ico
+
+# --- secrets + private (NEVER indexed) ---
+**/secrets/
+**/.env
+**/*.env
+
+# --- per-estate exclusions (add yours; anything that is code or bulk data, not knowledge) ---
+# acme/app/         <- live product code
+# acme/site/        <- marketing site code
+# acme/leadgen/     <- scraped or bulk data
+# <org>/site/       <- any organ's site code
+# <org>/demos/      <- demo or prototype apps
+# personal/finance/ <- private records kept out of the graph

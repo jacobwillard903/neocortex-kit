@@ -1,0 +1,13 @@
+#!/bin/bash
+# Neo Browser launcher. Finds node even when PATH is thin (tool servers start with a short PATH).
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+NODE="$(command -v node || true)"
+if [ -z "$NODE" ]; then
+  for n in /opt/homebrew/bin/node /usr/local/bin/node $(ls -d "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | sort -V -r); do
+    [ -x "$n" ] && NODE="$n" && break
+  done
+fi
+[ -n "$NODE" ] || { echo "neo-browser: node is not installed" >&2; exit 1; }
+. "$HERE/packages.sh"
+exec "$NODE" "$HERE/../src/cli.mjs" "$@"
